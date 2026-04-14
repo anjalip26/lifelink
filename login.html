@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LifeLink – Login</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --red: #C8102E;
+    --red-dark: #8B0000;
+    --red-light: #FF4757;
+    --cream: #FFF8F0;
+    --charcoal: #1A1A1A;
+    --mid: #555;
+    --light: #999;
+    --border: #F0E0D6;
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--charcoal);
+    min-height: 100vh;
+    display: flex;
+    overflow: hidden;
+  }
+
+  /* LEFT PANEL */
+  .left-panel {
+    flex: 1;
+    background: var(--red);
+    display: flex; flex-direction: column;
+    justify-content: space-between;
+    padding: 3rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .left-panel::before {
+    content: '';
+    position: absolute;
+    width: 500px; height: 500px;
+    border-radius: 50%;
+    border: 80px solid rgba(255,255,255,0.07);
+    bottom: -100px; left: -100px;
+    animation: rotate 20s linear infinite;
+  }
+  .left-panel::after {
+    content: '';
+    position: absolute;
+    width: 300px; height: 300px;
+    border-radius: 50%;
+    border: 50px solid rgba(255,255,255,0.05);
+    top: -60px; right: -60px;
+    animation: rotate 15s linear infinite reverse;
+  }
+  @keyframes rotate { from{transform:rotate(0deg)} to{transform:rotate(360deg)} }
+
+  .panel-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.8rem; font-weight: 900;
+    color: #fff; z-index: 1;
+    letter-spacing: -0.5px;
+  }
+  .panel-logo span { opacity: 0.7; }
+
+  .panel-center { z-index: 1; }
+  .panel-center h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.2rem, 4vw, 3.2rem);
+    font-weight: 900; color: #fff;
+    line-height: 1.15; margin-bottom: 1.2rem;
+  }
+  .panel-center h2 em { font-style: italic; opacity: 0.75; }
+  .panel-center p {
+    color: rgba(255,255,255,0.72);
+    font-size: 1rem; line-height: 1.7;
+    max-width: 340px;
+  }
+
+  .panel-stats {
+    display: flex; gap: 2rem; z-index: 1;
+  }
+  .pstat { }
+  .pstat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.8rem; font-weight: 900; color: #fff;
+  }
+  .pstat-label { font-size: 0.78rem; color: rgba(255,255,255,0.6); margin-top: 2px; }
+
+  /* HEARTBEAT LINE */
+  .heartbeat-line {
+    position: absolute; bottom: 140px; left: 0; right: 0;
+    height: 60px; z-index: 1; overflow: hidden;
+  }
+  .heartbeat-line svg { width: 200%; animation: slide 3s linear infinite; }
+  @keyframes slide { from{transform:translateX(0)} to{transform:translateX(-50%)} }
+
+  /* RIGHT PANEL */
+  .right-panel {
+    width: 480px;
+    background: var(--cream);
+    display: flex; align-items: center; justify-content: center;
+    padding: 3rem 3.5rem;
+    position: relative;
+  }
+
+  .login-box { width: 100%; }
+
+  .login-box h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem; font-weight: 900;
+    color: var(--charcoal); margin-bottom: 0.3rem;
+  }
+  .login-box .subtitle {
+    font-size: 0.9rem; color: var(--light);
+    margin-bottom: 2.5rem;
+  }
+
+  /* ROLE SELECTOR */
+  .role-selector {
+    display: flex; gap: 0.5rem; margin-bottom: 2rem;
+    background: #fff; border-radius: 50px; padding: 5px;
+    border: 1.5px solid var(--border);
+  }
+  .role-btn {
+    flex: 1; padding: 9px 12px;
+    border: none; border-radius: 50px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.8rem; font-weight: 600;
+    cursor: pointer; background: transparent;
+    color: var(--light); transition: all 0.2s;
+    white-space: nowrap;
+  }
+  .role-btn.active {
+    background: var(--red); color: #fff;
+    box-shadow: 0 3px 12px rgba(200,16,46,0.3);
+  }
+
+  /* FORM */
+  .form-group { margin-bottom: 1.2rem; position: relative; }
+  .form-group label {
+    font-size: 0.8rem; font-weight: 600;
+    color: var(--mid); display: block; margin-bottom: 6px;
+  }
+  .input-wrap { position: relative; }
+  .input-wrap .icon {
+    position: absolute; left: 14px; top: 50%;
+    transform: translateY(-50%);
+    font-size: 1rem; pointer-events: none;
+  }
+  .form-group input {
+    width: 100%; padding: 13px 16px 13px 42px;
+    border: 1.5px solid var(--border); border-radius: 14px;
+    font-family: 'DM Sans', sans-serif; font-size: 0.92rem;
+    background: #fff; color: var(--charcoal);
+    outline: none; transition: all 0.2s;
+  }
+  .form-group input:focus {
+    border-color: var(--red);
+    box-shadow: 0 0 0 3px rgba(200,16,46,0.08);
+  }
+  .toggle-pw {
+    position: absolute; right: 14px; top: 50%;
+    transform: translateY(-50%);
+    background: none; border: none; cursor: pointer;
+    font-size: 1rem; color: var(--light);
+  }
+
+  .form-options {
+    display: flex; align-items: center; justify-content: space-between;
+    margin-bottom: 1.8rem;
+  }
+  .remember { display: flex; align-items: center; gap: 7px; cursor: pointer; }
+  .remember input[type=checkbox] { accent-color: var(--red); width: 15px; height: 15px; }
+  .remember span { font-size: 0.82rem; color: var(--mid); }
+  .forgot { font-size: 0.82rem; color: var(--red); text-decoration: none; font-weight: 600; }
+  .forgot:hover { text-decoration: underline; }
+
+  .login-btn {
+    width: 100%; padding: 14px;
+    background: var(--red); color: #fff;
+    border: none; border-radius: 50px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.95rem; font-weight: 700;
+    cursor: pointer; transition: all 0.25s;
+    box-shadow: 0 4px 20px rgba(200,16,46,0.35);
+    position: relative; overflow: hidden;
+  }
+  .login-btn:hover {
+    background: var(--red-dark);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 28px rgba(200,16,46,0.45);
+  }
+  .login-btn:active { transform: translateY(0); }
+  .login-btn .btn-inner { display: flex; align-items: center; justify-content: center; gap: 8px; }
+
+  /* LOADING STATE */
+  .login-btn.loading .btn-inner { opacity: 0; }
+  .login-btn.loading::after {
+    content: '';
+    position: absolute; top: 50%; left: 50%;
+    transform: translate(-50%,-50%);
+    width: 22px; height: 22px;
+    border: 3px solid rgba(255,255,255,0.4);
+    border-top-color: #fff;
+    border-radius: 50%;
+    animation: spin 0.7s linear infinite;
+  }
+  @keyframes spin { to{transform:translate(-50%,-50%) rotate(360deg)} }
+
+  .divider {
+    display: flex; align-items: center; gap: 1rem;
+    margin: 1.5rem 0;
+  }
+  .divider::before, .divider::after {
+    content: ''; flex: 1; height: 1px; background: var(--border);
+  }
+  .divider span { font-size: 0.78rem; color: var(--light); white-space: nowrap; }
+
+  .guest-btn {
+    width: 100%; padding: 12px;
+    background: transparent; color: var(--charcoal);
+    border: 1.5px solid var(--border); border-radius: 50px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.88rem; font-weight: 600;
+    cursor: pointer; transition: all 0.2s;
+  }
+  .guest-btn:hover { border-color: var(--charcoal); }
+
+  .signup-link {
+    text-align: center; margin-top: 2rem;
+    font-size: 0.85rem; color: var(--light);
+  }
+  .signup-link a { color: var(--red); font-weight: 700; text-decoration: none; }
+  .signup-link a:hover { text-decoration: underline; }
+
+  /* ERROR / SUCCESS */
+  .error-msg {
+    display: none;
+    background: #FFF0F0; border: 1px solid #FFCDD2;
+    color: #B71C1C; border-radius: 10px;
+    padding: 10px 14px; font-size: 0.83rem;
+    margin-bottom: 1rem; font-weight: 500;
+  }
+  .error-msg.show { display: block; animation: shake 0.3s ease; }
+  @keyframes shake {
+    0%,100%{transform:translateX(0)}
+    25%{transform:translateX(-6px)}
+    75%{transform:translateX(6px)}
+  }
+
+  /* DEMO HINT */
+  .demo-hint {
+    background: rgba(200,16,46,0.06);
+    border: 1px dashed rgba(200,16,46,0.3);
+    border-radius: 10px; padding: 10px 14px;
+    font-size: 0.78rem; color: var(--mid);
+    margin-bottom: 1.5rem; line-height: 1.5;
+  }
+  .demo-hint strong { color: var(--red); }
+
+  /* RESPONSIVE */
+  @media(max-width: 820px) {
+    .left-panel { display: none; }
+    .right-panel { width: 100%; padding: 2.5rem 2rem; }
+  }
+
+  /* PAGE TRANSITION */
+  .page-transition {
+    position: fixed; inset: 0;
+    background: var(--red);
+    z-index: 9999;
+    transform: translateY(100%);
+    transition: transform 0.5s cubic-bezier(0.76, 0, 0.24, 1);
+    display: flex; align-items: center; justify-content: center;
+  }
+  .page-transition.active { transform: translateY(0); }
+  .page-transition .trans-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.5rem; font-weight: 900; color: #fff;
+    opacity: 0; transition: opacity 0.3s 0.2s;
+  }
+  .page-transition.active .trans-logo { opacity: 1; }
+
+  /* Animate in */
+  .login-box { animation: fadeUp 0.5s ease both; }
+  @keyframes fadeUp {
+    from { opacity:0; transform:translateY(24px); }
+    to   { opacity:1; transform:translateY(0); }
+  }
+  .left-panel .panel-logo { animation: fadeUp 0.5s 0.1s ease both; }
+  .left-panel .panel-center { animation: fadeUp 0.5s 0.2s ease both; }
+  .left-panel .panel-stats { animation: fadeUp 0.5s 0.35s ease both; }
+</style>
+</head>
+<body>
+
+<!-- PAGE TRANSITION OVERLAY -->
+<div class="page-transition" id="transition">
+  <div class="trans-logo">LifeLink ❤️</div>
+</div>
+
+<!-- LEFT PANEL -->
+<div class="left-panel">
+  <div class="panel-logo">Life<span>Link</span></div>
+
+  <!-- Heartbeat SVG line -->
+  <div class="heartbeat-line">
+    <svg viewBox="0 0 800 60" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+      <polyline points="0,30 80,30 120,5 150,55 180,10 210,50 240,30 800,30 840,30 880,5 910,55 940,10 970,50 1000,30 1600,30"
+        stroke="rgba(255,255,255,0.25)" stroke-width="2" fill="none"/>
+    </svg>
+  </div>
+
+  <div class="panel-center">
+    <h2>Every second<br>counts.<br><em>Login to help.</em></h2>
+    <p>Access the LifeLink platform to connect donors with patients in real time. Your login could help save a life today.</p>
+  </div>
+
+  <div class="panel-stats">
+    <div class="pstat">
+      <div class="pstat-num">4.2L+</div>
+      <div class="pstat-label">Active Donors</div>
+    </div>
+    <div class="pstat">
+      <div class="pstat-num">18k+</div>
+      <div class="pstat-label">Lives Saved</div>
+    </div>
+    <div class="pstat">
+      <div class="pstat-num">380+</div>
+      <div class="pstat-label">Hospitals</div>
+    </div>
+  </div>
+</div>
+
+<!-- RIGHT PANEL -->
+<div class="right-panel">
+  <div class="login-box">
+    <h1>Welcome Back</h1>
+    <p class="subtitle">Sign in to your LifeLink account</p>
+
+    <!-- Role selector -->
+    <div class="role-selector">
+      <button class="role-btn active" onclick="setRole(this)">🩸 Donor</button>
+      <button class="role-btn" onclick="setRole(this)">🏥 Recipient</button>
+      <button class="role-btn" onclick="setRole(this)">🏨 Hospital</button>
+    </div>
+
+    <!-- Demo hint -->
+    <div class="demo-hint">
+      💡 <strong>Demo:</strong> Use any email & password to log in and explore the platform.
+    </div>
+
+    <!-- Error msg -->
+    <div class="error-msg" id="error-msg">⚠️ Please enter both email and password to continue.</div>
+
+    <!-- Form -->
+    <div class="form-group">
+      <label>Email Address</label>
+      <div class="input-wrap">
+        <span class="icon">✉️</span>
+        <input type="email" id="email" placeholder="you@email.com" autocomplete="email">
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label>Password</label>
+      <div class="input-wrap">
+        <span class="icon">🔒</span>
+        <input type="password" id="password" placeholder="Enter your password" id="pw-input">
+        <button class="toggle-pw" onclick="togglePw(this)" type="button">👁️</button>
+      </div>
+    </div>
+
+    <div class="form-options">
+      <label class="remember">
+        <input type="checkbox" checked>
+        <span>Remember me</span>
+      </label>
+      <a href="#" class="forgot">Forgot password?</a>
+    </div>
+
+    <button class="login-btn" id="login-btn" onclick="doLogin()">
+      <div class="btn-inner">Sign In → Save Lives</div>
+    </button>
+
+    <div class="divider"><span>or continue as</span></div>
+
+    <button class="guest-btn" onclick="goHome()">👤 Continue as Guest</button>
+
+    <p class="signup-link">
+      New here? <a href="blood_organ_donation.html#register">Create a free account</a>
+    </p>
+  </div>
+</div>
+
+<script>
+  function setRole(btn) {
+    document.querySelectorAll('.role-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+  }
+
+  function togglePw(btn) {
+    const input = btn.previousElementSibling;
+    if (input.type === 'password') {
+      input.type = 'text'; btn.textContent = '🙈';
+    } else {
+      input.type = 'password'; btn.textContent = '👁️';
+    }
+  }
+
+  function doLogin() {
+    const email = document.getElementById('email').value.trim();
+    const password = document.getElementById('password').value.trim();
+    const errorMsg = document.getElementById('error-msg');
+    const btn = document.getElementById('login-btn');
+
+    // Validation
+    if (!email || !password) {
+      errorMsg.classList.add('show');
+      setTimeout(() => errorMsg.classList.remove('show'), 3000);
+      return;
+    }
+    errorMsg.classList.remove('show');
+
+    // Loading state
+    btn.classList.add('loading');
+    btn.disabled = true;
+
+    // Simulate login delay then redirect
+    setTimeout(() => {
+      goHome();
+    }, 1200);
+  }
+
+  function goHome() {
+    const overlay = document.getElementById('transition');
+    overlay.classList.add('active');
+    setTimeout(() => {
+      window.location.href = 'home.html';
+    }, 600);
+  }
+
+  // Allow Enter key to submit
+  document.addEventListener('keydown', function(e) {
+    if (e.key === 'Enter') doLogin();
+  });
+</script>
+</body>
+</html>
